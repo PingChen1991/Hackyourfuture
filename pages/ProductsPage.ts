@@ -17,6 +17,9 @@ export class ProductsPage {
   }
 
   async clickHome() {
-    await this.page.getByRole('link', { name: 'Home' }).click();
+  const homeLink = this.page.getByRole('navigation')
+    .getByRole('link', { name: 'Home', exact: true });
+  await homeLink.waitFor();
+  await homeLink.click();
   }
   }
